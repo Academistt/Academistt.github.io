@@ -794,3 +794,117 @@ main a:not(.primary-button):not(.nav-link):not(.scroll-top):hover,
     animation: none;
   }
 }
+
+/* Laboratory Works 11-12: contact form and interactive skill controls. */
+.contact-panel {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px;
+  border: 1px solid #c8dce5;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 14px 32px rgba(27, 70, 88, 0.08);
+}
+
+.contact-grid,
+.rating-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.form-field-wide { grid-column: 1 / -1; }
+.form-field { min-width: 0; }
+
+.form-field label,
+.skill-status-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #244f63;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.form-field input,
+.kanban-card select {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 12px;
+  border: 1px solid #9db8c4;
+  border-radius: 9px;
+  background: #f9fcfd;
+  color: #1f2937;
+  font: inherit;
+}
+
+.form-field input:focus-visible,
+.kanban-card select:focus-visible {
+  outline: 3px solid #65a9eb;
+  outline-offset: 3px;
+}
+
+.form-field input[aria-invalid="true"] {
+  border: 2px solid #b42318;
+  background: #fff8f7;
+}
+
+.field-error {
+  display: block;
+  margin-top: 5px;
+  color: #a11b13;
+  font-size: 12px;
+}
+
+.form-field small,
+.form-hint {
+  color: #536273;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.rating-questions {
+  min-width: 0;
+  margin: 26px 0;
+  padding: 20px;
+  border: 1px solid #c8dce5;
+  border-radius: 12px;
+}
+
+.rating-questions legend { padding: 0 8px; color: #176b87; font-weight: 700; }
+.rating-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.form-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; }
+.form-actions button { font: inherit; font-weight: 700; cursor: pointer; }
+.form-actions .primary-button { color: #fff; }
+
+.form-actions button:disabled {
+  background: #dce5e9;
+  border-color: #dce5e9;
+  color: #4b5c65;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.secondary-button {
+  padding: 13px 24px;
+  border: 2px solid #0b6b7f;
+  border-radius: 14px;
+  color: #0b6b7f;
+  background: #fff;
+}
+
+.secondary-button:hover { background: #edf5f8; }
+.contact-result { margin-top: 26px; padding: 24px; background: #edf5f8; border-radius: 12px; overflow-wrap: anywhere; }
+.contact-result p { margin: 0 0 8px; }
+.contact-result .rating-average { margin-top: 18px; font-size: 18px; font-weight: 700; color: #176349; }
+.skill-status-label { margin-top: 16px; font-size: 12px; }
+.kanban-card select { font-size: 13px; }
+.kanban-empty { padding: 10px; font-size: 13px; text-align: center; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+@media (max-width: 700px) {
+  .contact-grid, .rating-grid { grid-template-columns: 1fr; }
+  .contact-panel { padding: 20px; }
+  .rating-questions { padding: 16px; }
+}

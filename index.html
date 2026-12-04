@@ -26,6 +26,7 @@
       <a class="nav-link" href="#portfolio"><span class="nav-icon" aria-hidden="true">▧</span><span class="nav-text">Portfolio</span></a>
       <a class="nav-link" href="#services"><span class="nav-icon" aria-hidden="true">≡</span><span class="nav-text">Services</span></a>
       <a class="nav-link" href="#projects"><span class="nav-icon" aria-hidden="true">◇</span><span class="nav-text">Projects</span></a>
+      <a class="nav-link" href="#contact"><span class="nav-icon" aria-hidden="true">✉</span><span class="nav-text">Contact</span></a>
     </nav>
   </header>
   <main>
@@ -91,7 +92,7 @@
         </div>
       </div>
     </section>
-    <!-- Laboratory Work 10: HTML/CSS progress module. Interactivity follows in LW12. -->
+    <!-- Laboratory Works 10 and 12: interactive competency progress module. -->
     <section id="progress" class="section section-white" aria-labelledby="progress-heading">
       <div class="container">
         <div class="section-heading">
@@ -152,51 +153,21 @@
           <div><h3 id="kanban-heading">Skill Kanban</h3><p>A clear view of what comes next, what I am learning, and what I have completed.</p></div>
           <span class="kanban-total">380 XP across all skills</span>
         </div>
+        <p id="progress-announcement" class="visually-hidden" role="status" aria-live="polite"></p>
+        <p id="storage-notice" class="form-hint" hidden></p>
+        <noscript><p>Enable JavaScript to view and update skill cards.</p></noscript>
         <div class="skill-kanban" aria-labelledby="kanban-heading">
           <section class="kanban-column kanban-planned" aria-labelledby="planned-heading">
             <div class="kanban-column-heading"><h4 id="planned-heading">Planned</h4><span>2 skills</span></div>
-            <div class="kanban-cards">
-              <article class="kanban-card" data-status="planned" data-xp="80">
-                <h5>Machine Learning</h5>
-                <p>Train and evaluate predictive models.</p>
-                <div class="kanban-card-meta"><span class="skill-status">Planned</span><span class="skill-xp">80 XP</span></div>
-              </article>
-              <article class="kanban-card" data-status="planned" data-xp="70">
-                <h5>Deep Learning</h5>
-                <p>Explore neural networks and their applications.</p>
-                <div class="kanban-card-meta"><span class="skill-status">Planned</span><span class="skill-xp">70 XP</span></div>
-              </article>
-            </div>
+            <div class="kanban-cards"></div>
           </section>
           <section class="kanban-column kanban-in-progress" aria-labelledby="in-progress-heading">
             <div class="kanban-column-heading"><h4 id="in-progress-heading">In Progress</h4><span>2 skills</span></div>
-            <div class="kanban-cards">
-              <article class="kanban-card" data-status="in-progress" data-xp="60">
-                <h5>AI Workflow Automation</h5>
-                <p>Connect AI tools to practical research workflows.</p>
-                <div class="kanban-card-meta"><span class="skill-status">In Progress</span><span class="skill-xp">60 XP</span></div>
-              </article>
-              <article class="kanban-card" data-status="in-progress" data-xp="50">
-                <h5>Data Visualization</h5>
-                <p>Turn data into clear Python and MATLAB charts.</p>
-                <div class="kanban-card-meta"><span class="skill-status">In Progress</span><span class="skill-xp">50 XP</span></div>
-              </article>
-            </div>
+            <div class="kanban-cards"></div>
           </section>
           <section class="kanban-column kanban-completed" aria-labelledby="completed-heading">
             <div class="kanban-column-heading"><h4 id="completed-heading">Completed</h4><span>2 skills</span></div>
-            <div class="kanban-cards">
-              <article class="kanban-card" data-status="completed" data-xp="60">
-                <h5>Python Programming</h5>
-                <p>Use functions, collections, and structured logic.</p>
-                <div class="kanban-card-meta"><span class="skill-status">Completed</span><span class="skill-xp">60 XP</span></div>
-              </article>
-              <article class="kanban-card" data-status="completed" data-xp="60">
-                <h5>HTML &amp; CSS Foundations</h5>
-                <p>Build semantic pages and responsive layouts.</p>
-                <div class="kanban-card-meta"><span class="skill-status">Completed</span><span class="skill-xp">60 XP</span></div>
-              </article>
-            </div>
+            <div class="kanban-cards"></div>
           </section>
         </div>
       </div>
@@ -313,9 +284,81 @@
         </div>
       </div>
     </section>
+
+    <!-- Laboratory Work 11: validated contact form. -->
+    <section id="contact" class="section section-white" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">LET'S CONNECT</span>
+          <h2 id="contact-heading">Contact</h2>
+          <p>Share your details and rate your experience with this portfolio.</p>
+        </div>
+        <div class="contact-panel">
+          <p class="form-hint">All fields are required. This demo displays your answers below; it does not send a message.</p>
+          <form id="contact-form" novalidate>
+            <div class="contact-grid">
+              <div class="form-field">
+                <label for="first-name">First name</label>
+                <input id="first-name" name="firstName" type="text" autocomplete="given-name" required aria-describedby="first-name-error">
+                <span id="first-name-error" class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="form-field">
+                <label for="last-name">Last name</label>
+                <input id="last-name" name="lastName" type="text" autocomplete="family-name" required aria-describedby="last-name-error">
+                <span id="last-name-error" class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="form-field">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+                <span id="email-error" class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="form-field">
+                <label for="phone">Phone number</label>
+                <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="18" placeholder="+370 6xx xxxxx" required aria-describedby="phone-hint phone-error">
+                <small id="phone-hint">Enter 8 Lithuanian mobile digits starting with 6. Formatting is automatic.</small>
+                <span id="phone-error" class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="form-field form-field-wide">
+                <label for="address">Address</label>
+                <input id="address" name="address" type="text" autocomplete="street-address" required aria-describedby="address-error">
+                <span id="address-error" class="field-error" aria-live="polite"></span>
+              </div>
+            </div>
+            <fieldset class="rating-questions">
+              <legend>Your experience</legend>
+              <p class="form-hint">Rate each question from 1 (lowest) to 10 (highest).</p>
+              <div class="rating-grid">
+                <div class="form-field">
+                  <label for="design-rating">How clear is the design?</label>
+                  <input id="design-rating" name="designRating" type="number" min="1" max="10" step="1" inputmode="numeric" required aria-describedby="design-rating-error">
+                  <span id="design-rating-error" class="field-error" aria-live="polite"></span>
+                </div>
+                <div class="form-field">
+                  <label for="content-rating">How useful is the content?</label>
+                  <input id="content-rating" name="contentRating" type="number" min="1" max="10" step="1" inputmode="numeric" required aria-describedby="content-rating-error">
+                  <span id="content-rating-error" class="field-error" aria-live="polite"></span>
+                </div>
+                <div class="form-field">
+                  <label for="navigation-rating">How easy is navigation?</label>
+                  <input id="navigation-rating" name="navigationRating" type="number" min="1" max="10" step="1" inputmode="numeric" required aria-describedby="navigation-rating-error">
+                  <span id="navigation-rating-error" class="field-error" aria-live="polite"></span>
+                </div>
+              </div>
+            </fieldset>
+            <div class="form-actions">
+              <button id="contact-submit" class="primary-button" type="submit" disabled>Show my answers</button>
+              <button class="secondary-button" type="reset">Clear form</button>
+            </div>
+            <p id="form-status" class="form-hint" role="status">Complete all fields with valid values to enable submission.</p>
+          </form>
+          <div id="contact-result" class="contact-result" role="status" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="footer"><div class="container"><strong>Saffet Kaan Şeker</strong><p>AI Engineering Student · Vilnius, Lithuania</p><div class="footer-links"><a href="https://github.com/Academistt" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/kaanseker/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><small>Template design adapted from <a href="https://bootstrapmade.com/free-html-bootstrap-template-my-resume/" target="_blank" rel="noopener noreferrer">MyResume by BootstrapMade</a>.</small></div></footer>
   <a class="scroll-top" href="#home" aria-label="Back to top">↑</a>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 </body>
 </html>
